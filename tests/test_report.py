@@ -105,7 +105,8 @@ def test_each_band_gets_its_own_row_style():
 def test_the_csv_has_a_header_one_row_per_finding_and_the_reasons_joined(tmp_path):
     path = tmp_path / "out.csv"
     report.write_csv(ALL, str(path))
-    rows = list(csv.reader(path.open(encoding="utf-8", newline="")))
+    with path.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.reader(f))
     assert rows[0] == ["rank", "naive_rank", "asset", "change", "risk", "band", "why"]
     assert rows[1] == ["1", "3", "db.orders", "column_removed", "4.2", "Act", "a PII dashboard reads it; 1,000 queries a month"]
     assert len(rows) == 4
