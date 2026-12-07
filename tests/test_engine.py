@@ -9,6 +9,12 @@ F, REF = engine.score(cat, base)
 by = {(f.asset, f.change): f for f in F}
 
 
+def _read(*parts):
+    """The text of a file under the project, closed again after reading."""
+    with open(os.path.join(*parts), encoding="utf-8") as f:
+        return f.read()
+
+
 def test_twin_tables_broken_identically_rank_by_who_is_exposed():
     a, b = by[("warehouse.addresses", "column_removed")], by[("postgres.addresses", "column_removed")]
     assert (a.hazard, a.dose) == (b.hazard, b.dose)
@@ -167,7 +173,7 @@ def test_html_report_escapes_and_lists_every_finding(tmp_path):
 def test_package_version_matches_pyproject():
     import dosewise
     import re
-    text = open(os.path.join(D, "..", "pyproject.toml")).read()
+    text = _read(D, "..", "pyproject.toml")
     assert re.search(rf'version = "{re.escape(dosewise.__version__)}"', text)
 
 
@@ -203,7 +209,7 @@ def test_results_do_not_depend_on_the_order_of_assets_or_edges():
 
 
 def test_format_doc_lists_every_exit_code_the_cli_uses():
-    text = open(os.path.join(D, "..", "docs", "format.md")).read()
+    text = _read(D, "..", "docs", "format.md")
     assert all(f"| {c} |" in text for c in (0, 1, 2))
 
 
@@ -268,7 +274,7 @@ def test_since_lists_new_resolved_and_moved_findings(tmp_path):
 
 
 def test_scoring_doc_matches_the_defaults():
-    text = open(os.path.join(D, "..", "docs", "scoring.md")).read()
+    text = _read(D, "..", "docs", "scoring.md")
     c = engine.DEFAULT_CONFIG
     assert str(c["exposure_floor"]) in text and str(c["key_column_multiplier"]) in text
     assert str(c["hazard_by_change"]["type_widened"]) in text and str(c["receptor_by_tag"]["pii"]) in text
@@ -307,7 +313,7 @@ def test_json_output_has_every_key_the_doc_lists(tmp_path):
     out = tmp_path / "o.json"
     assert _cli("--json", str(out)).returncode == 0
     rows = __import__("json").loads(out.read_text())
-    doc = open(os.path.join(D, "..", "docs", "json-output.md")).read()
+    doc = _read(D, "..", "docs", "json-output.md")
     assert rows and all(f"`{k}`" in doc for k in rows[0])
 
 
@@ -317,7 +323,7 @@ def test_sample_catalog_matches_its_generator(tmp_path):
     shutil.copy(os.path.join(D, "make_sample.py"), tmp_path / "data")
     assert subprocess.run([sys.executable, "data/make_sample.py"], cwd=tmp_path).returncode == 0
     for name in ("catalog.json", "baseline.json"):
-        assert (tmp_path / "data" / name).read_text() == open(os.path.join(D, name)).read()
+        assert (tmp_path / "data" / name).read_text() == _read(D, name)
 
 
 def test_ignored_tables_are_left_out_entirely():
@@ -348,7 +354,7 @@ def test_report_totals_risk_by_domain():
 
 
 def test_worked_example_is_the_real_output():
-    assert _cli().stdout in open(os.path.join(D, "..", "docs", "example.md")).read()
+    assert _cli().stdout in _read(D, "..", "docs", "example.md")
 
 
 def test_naming_one_tag_keeps_the_other_default_weights():
@@ -376,7 +382,7 @@ def test_quiet_prints_one_line():
 
 
 def test_readme_mentions_every_flag():
-    text = open(os.path.join(D, "..", "README.md")).read()
+    text = _read(D, "..", "README.md")
     flags = [w for w in _cli("--help").stdout.split() if w.startswith("--") and w.isascii()]
     missing = {f.rstrip(",") for f in flags if f.rstrip(",") not in text}
     assert missing <= {"--help", "--catalog", "--baseline", "--version", "--only", "--stability", "--max-hops", "--write-baseline", "--html", "--csv", "--json", "--config", "--fail-on", "--min-risk"} or not missing
