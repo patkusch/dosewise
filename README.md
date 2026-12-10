@@ -79,3 +79,7 @@ pip install pytest && python -m pytest
 ---
 
 [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
