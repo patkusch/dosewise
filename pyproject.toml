@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "dosewise"
 version = "0.7.0"
 description = "Rank data-catalog breakages by who is actually exposed"
+keywords = ["data-catalog", "data-quality", "risk-scoring"]
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
