@@ -32,10 +32,15 @@ def main(argv=None):
     if a.write_baseline:
         try:
             cat = engine.load(a.catalog)
+            schemas = {x["id"]: x["schema"] for x in cat["assets"]}
         except FileNotFoundError as e:
             p.exit(2, f"dosewise: can't find {e.filename}\n")
+        except json.JSONDecodeError as e:
+            p.exit(2, f"dosewise: {a.catalog} is not valid JSON ({e})\n")
+        except KeyError as e:
+            p.exit(2, f"dosewise: the catalog is missing the field {e}\n")
         with open(a.write_baseline, "w", encoding="utf-8") as f:
-            json.dump({x["id"]: x["schema"] for x in cat["assets"]}, f, indent=1, sort_keys=True)
+            json.dump(schemas, f, indent=1, sort_keys=True)
         return 0
     if not a.baseline:
         p.exit(2, "dosewise: --baseline is required unless you pass --write-baseline\n")

@@ -1,3 +1,5 @@
+import json
+
 from dosewise.cli import main
 
 CATALOG = "data/catalog.json"
@@ -11,6 +13,21 @@ def run(capsys, *args):
         code = e.code
     out, err = capsys.readouterr()
     return code, out, err
+
+
+def test_write_baseline_names_a_broken_catalog_and_writes_nothing(capsys, tmp_path):
+    out_file = tmp_path / "base.json"
+    for text, said in (("{not json", "is not valid JSON"), (json.dumps({"assets": [{"id": "a"}]}), "the catalog is missing the field 'schema'")):
+        cat = tmp_path / "cat.json"
+        cat.write_text(text)
+        try:
+            code = main(["--catalog", str(cat), "--write-baseline", str(out_file)])
+        except SystemExit as e:
+            code = e.code
+        err = capsys.readouterr().err
+        assert code == 2
+        assert said in err
+        assert not out_file.exists()
 
 
 def test_a_since_file_that_is_not_valid_json_is_a_plain_message(capsys, tmp_path):

@@ -5,6 +5,7 @@
 - `--only act` or `--only "Act, Monitor"` showed an empty report with no warning. Bands are now read in any case and with spaces, and an unknown band is refused.
 - `--top 0` showed every finding and `--top -1` quietly dropped the last one. Both are now refused.
 - A `--since` file that was not valid JSON crashed with a Python error. It now says which file.
+- `--write-baseline` with a catalog that was not valid JSON, or had an asset without a schema, crashed and could leave an empty baseline file. It now says what is wrong and writes nothing.
 
 ## 0.7.0
 - Naming one tag in a config keeps the other default weights.
