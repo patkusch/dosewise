@@ -27,6 +27,8 @@ def main(argv=None):
     p.add_argument("--json", help="also write results here")
     p.add_argument("--fail-on", choices=["Act", "Monitor"], help="exit 1 if any finding reaches this band (for CI)")
     a = p.parse_args(argv)
+    if a.top is not None and a.top < 1:
+        p.exit(2, "dosewise: --top must be 1 or more\n")
     if a.write_baseline:
         try:
             cat = engine.load(a.catalog)
