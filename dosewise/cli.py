@@ -97,6 +97,8 @@ def main(argv=None):
             sys.stdout.write(report.since(findings, engine.load(a.since)))
         except FileNotFoundError as e:
             p.exit(2, f"dosewise: can't find {e.filename}\n")
+        except json.JSONDecodeError as e:
+            p.exit(2, f"dosewise: {a.since} is not valid JSON ({e})\n")
     if a.stability:
         st = engine.stability(catalog, baseline, cfg)
         sys.stdout.write("\n## Do the verdicts hold up?\n\nShare of weight changes (each weight made 1.5x bigger or smaller) that keep the same band:\n\n")

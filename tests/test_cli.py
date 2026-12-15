@@ -13,6 +13,14 @@ def run(capsys, *args):
     return code, out, err
 
 
+def test_a_since_file_that_is_not_valid_json_is_a_plain_message(capsys, tmp_path):
+    bad = tmp_path / "old.json"
+    bad.write_text("{not json")
+    code, _, err = run(capsys, "--since", str(bad))
+    assert code == 2
+    assert f"dosewise: {bad} is not valid JSON" in err
+
+
 def test_top_must_be_at_least_one(capsys):
     for n in ("0", "-1"):
         code, out, err = run(capsys, "--top", n)

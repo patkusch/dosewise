@@ -4,6 +4,7 @@
 - The "scored zero" list no longer shows a stray double space when a change has a note after a colon.
 - `--only act` or `--only "Act, Monitor"` showed an empty report with no warning. Bands are now read in any case and with spaces, and an unknown band is refused.
 - `--top 0` showed every finding and `--top -1` quietly dropped the last one. Both are now refused.
+- A `--since` file that was not valid JSON crashed with a Python error. It now says which file.
 
 ## 0.7.0
 - Naming one tag in a config keeps the other default weights.
