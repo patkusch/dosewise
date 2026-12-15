@@ -66,7 +66,14 @@ def main(argv=None):
                 sys.stdout.write(f"  downstream: {n}, {h} step(s) away, " + (f"{q} queries a month" if q is not None else "no usage data") + "\n")
             sys.stdout.write(f"  hazard {f.hazard} x dose {f.dose} x exposure {f.exposure} x receptor {f.receptor} x uncertainty {f.uncertainty}\n")
         return 0
-    shown = [f for f in findings if f.band in a.only.split(",")] if a.only else findings
+    shown = findings
+    if a.only:
+        bands = {b.lower(): b for b in ("Act", "Monitor", "No Action")}
+        asked = [x.strip() for x in a.only.split(",") if x.strip()]
+        unknown = [x for x in asked if x.lower() not in bands]
+        if unknown:
+            p.exit(2, f"dosewise: --only takes Act, Monitor or No Action, not {', '.join(unknown)}\n")
+        shown = [f for f in findings if f.band.lower() in {x.lower() for x in asked}]
     if a.min_risk is not None:
         shown = [f for f in shown if f.risk >= a.min_risk]
     if a.top:

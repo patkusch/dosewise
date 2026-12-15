@@ -242,7 +242,7 @@ def test_top_limits_the_table_to_the_highest_risk_rows():
 
 
 def test_a_report_with_nothing_in_it_says_so():
-    assert "Nothing to show." in _cli("--only", "Nope").stdout
+    assert "Nothing to show." in _cli("--min-risk", "1e9").stdout
 
 
 def test_a_widening_type_change_is_much_milder_than_a_breaking_one():

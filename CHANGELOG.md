@@ -2,6 +2,7 @@
 
 ## Unreleased
 - The "scored zero" list no longer shows a stray double space when a change has a note after a colon.
+- `--only act` or `--only "Act, Monitor"` showed an empty report with no warning. Bands are now read in any case and with spaces, and an unknown band is refused.
 
 ## 0.7.0
 - Naming one tag in a config keeps the other default weights.
