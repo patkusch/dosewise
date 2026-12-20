@@ -186,7 +186,7 @@ def score(catalog, baseline, cfg=None):
         if skipped(aid):
             continue
         seen, unknown_edges = downstream(children, aid, cfg["max_hops"], cols)
-        dose = len(cols) / ncols
+        dose = len(cols) / max(ncols, 1)  # a table that had no columns: the change touches all of it
         hazard = cfg["hazard_by_change"][kind]
         keys = set(assets.get(aid, {}).get("key_columns", [])) & set(cols)
         if keys:
