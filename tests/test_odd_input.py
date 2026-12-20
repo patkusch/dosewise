@@ -42,3 +42,9 @@ def test_a_setting_that_is_not_a_number_is_refused(tmp_path, capsys):
     code, _, err = run(tmp_path, capsys, *SIMPLE, "--config", str(tmp_path / "cfg.json"))
     assert code == 2
     assert "hop_decay must be a number" in err
+
+def test_a_sensitivity_that_is_not_a_number_is_named(tmp_path, capsys):
+    cat = {"assets": [table("a", {"x": "int"}), table("b", {"x": "int"}, sensitivity="high")], "edges": [{"from": "a", "to": "b"}]}
+    code, _, err = run(tmp_path, capsys, cat, {"a": {"x": "int", "y": "int"}})
+    assert code == 2
+    assert "b: sensitivity must be a number" in err

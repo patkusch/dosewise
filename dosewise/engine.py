@@ -125,7 +125,10 @@ def reference_score(cfg):
 
 def receptor_weight(asset, cfg):
     if "sensitivity" in asset:
-        return float(asset["sensitivity"])  # you know better than the tags
+        try:
+            return float(asset["sensitivity"])  # you know better than the tags
+        except (TypeError, ValueError):
+            raise ValueError(f"{asset['id']}: sensitivity must be a number, such as 2.0, not {asset['sensitivity']!r}") from None
     w = 1.0
     for t in asset.get("tags", []):
         w = max(w, cfg["receptor_by_tag"].get(t, 1.0))
