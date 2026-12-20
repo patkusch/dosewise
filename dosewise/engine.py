@@ -154,6 +154,10 @@ def check_config(cfg):
     for pair in cfg.get("safe_type_changes", []):
         if not (isinstance(pair, list) and len(pair) == 2):
             raise ValueError("safe_type_changes must be a list of [old type, new type] pairs")
+    for name in ("hop_decay", "max_hops", "monitor_fraction", "exposure_floor", "growth_ratio", "key_column_multiplier"):
+        value = cfg.get(name, 1)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"{name} must be a number, not {value!r}")
     if not 0 < cfg.get("hop_decay", 0.5) <= 1:
         raise ValueError("hop_decay must be above 0 and at most 1")
     if cfg.get("max_hops", 1) < 1:

@@ -1,6 +1,7 @@
 # Changes
 
 ## Unreleased
+- A settings file with `"hop_decay": "half"` ended in a Python error.
 - A baseline that listed a table's columns without their types ended in a Python error.
 - A catalog with `"queries_30d": "lots"` ended in a Python error instead of saying what is wrong.
 - A table that had no columns in the baseline crashed the run with a division by zero.

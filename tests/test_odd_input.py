@@ -36,3 +36,9 @@ def test_a_baseline_entry_that_is_not_a_column_map_is_refused(tmp_path, capsys):
     code, _, err = run(tmp_path, capsys, {"assets": [table("a", {"x": "int"})], "edges": []}, {"a": ["x", "y"]})
     assert code == 2
     assert "the baseline for a must be a map of column name to type" in err
+
+def test_a_setting_that_is_not_a_number_is_refused(tmp_path, capsys):
+    (tmp_path / "cfg.json").write_text(json.dumps({"hop_decay": "half"}))
+    code, _, err = run(tmp_path, capsys, *SIMPLE, "--config", str(tmp_path / "cfg.json"))
+    assert code == 2
+    assert "hop_decay must be a number" in err
