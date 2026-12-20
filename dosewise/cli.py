@@ -77,6 +77,8 @@ def main(argv=None):
     if a.only:
         bands = {b.lower(): b for b in ("Act", "Monitor", "No Action")}
         asked = [x.strip() for x in a.only.split(",") if x.strip()]
+        if not asked:
+            p.exit(2, "dosewise: --only needs at least one band: Act, Monitor or No Action\n")
         unknown = [x for x in asked if x.lower() not in bands]
         if unknown:
             p.exit(2, f"dosewise: --only takes Act, Monitor or No Action, not {', '.join(unknown)}\n")

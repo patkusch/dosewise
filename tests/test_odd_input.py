@@ -48,3 +48,8 @@ def test_a_sensitivity_that_is_not_a_number_is_named(tmp_path, capsys):
     code, _, err = run(tmp_path, capsys, cat, {"a": {"x": "int", "y": "int"}})
     assert code == 2
     assert "b: sensitivity must be a number" in err
+
+def test_an_empty_only_is_refused(tmp_path, capsys):
+    code, _, err = run(tmp_path, capsys, *SIMPLE, "--only", " , ")
+    assert code == 2
+    assert "--only needs at least one band" in err

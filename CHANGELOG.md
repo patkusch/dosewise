@@ -1,6 +1,7 @@
 # Changes
 
 ## Unreleased
+- `--only ""` showed an empty report as if nothing had changed.
 - A `"sensitivity": "high"` in the catalog gave a message that did not say which table or which field was wrong.
 - A settings file with `"hop_decay": "half"` ended in a Python error.
 - A baseline that listed a table's columns without their types ended in a Python error.
