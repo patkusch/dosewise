@@ -65,3 +65,9 @@ def test_a_catalog_that_is_not_an_object_with_assets_is_refused(tmp_path, capsys
         code, _, err = run(tmp_path, capsys, catalog, {})
         assert code == 2, catalog
         assert "the catalog must be an object with a list of assets" in err
+
+def test_a_since_file_that_is_not_an_earlier_result_is_refused(tmp_path, capsys):
+    (tmp_path / "old.json").write_text(json.dumps({"a": 1}))
+    code, _, err = run(tmp_path, capsys, *SIMPLE, "--since", str(tmp_path / "old.json"))
+    assert code == 2
+    assert "is not an earlier --json result" in err
