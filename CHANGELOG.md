@@ -1,6 +1,7 @@
 # Changes
 
 ## Unreleased
+- A catalog file holding a list, or without an `assets` list, ended in a Python error.
 - `--json`, `--html`, `--csv` or `--write-baseline` into a folder that does not exist ended in a Python error.
 - `--only ""` showed an empty report as if nothing had changed.
 - A `"sensitivity": "high"` in the catalog gave a message that did not say which table or which field was wrong.

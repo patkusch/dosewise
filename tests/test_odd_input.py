@@ -59,3 +59,9 @@ def test_a_report_into_a_missing_folder_gets_a_plain_message(tmp_path, capsys):
         code, _, err = run(tmp_path, capsys, *SIMPLE, option, str(tmp_path / "no" / "such" / "file"))
         assert code == 2, option
         assert "dosewise: could not write" in err, option
+
+def test_a_catalog_that_is_not_an_object_with_assets_is_refused(tmp_path, capsys):
+    for catalog in ([], {"edges": []}, {"assets": {}}):
+        code, _, err = run(tmp_path, capsys, catalog, {})
+        assert code == 2, catalog
+        assert "the catalog must be an object with a list of assets" in err

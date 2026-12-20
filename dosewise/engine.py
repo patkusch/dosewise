@@ -168,6 +168,8 @@ def check_config(cfg):
 
 
 def check_catalog(catalog):
+    if not isinstance(catalog, dict) or not isinstance(catalog.get("assets"), list):
+        raise ValueError("the catalog must be an object with a list of assets, like {\"assets\": [...], \"edges\": [...]}")
     for a in catalog["assets"]:
         if not isinstance(a.get("schema"), dict):
             raise ValueError(f"{a['id']}: schema must be a map of column name to type")
