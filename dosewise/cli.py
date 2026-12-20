@@ -7,6 +7,14 @@ from . import __version__, engine, report
 
 
 def main(argv=None):
+    try:
+        return _main(argv)
+    except OSError as e:
+        sys.stderr.write(f"dosewise: could not write {e.filename or 'a file'}: {e.strerror or e}\n")
+        return 2
+
+
+def _main(argv=None):
     p = argparse.ArgumentParser(prog="dosewise", description=__doc__)
     p.add_argument("--version", action="version", version=f"dosewise {__version__}")
     p.add_argument("--catalog", required=True, help="catalog JSON: assets and lineage edges")

@@ -53,3 +53,9 @@ def test_an_empty_only_is_refused(tmp_path, capsys):
     code, _, err = run(tmp_path, capsys, *SIMPLE, "--only", " , ")
     assert code == 2
     assert "--only needs at least one band" in err
+
+def test_a_report_into_a_missing_folder_gets_a_plain_message(tmp_path, capsys):
+    for option in ("--json", "--html", "--csv", "--write-baseline"):
+        code, _, err = run(tmp_path, capsys, *SIMPLE, option, str(tmp_path / "no" / "such" / "file"))
+        assert code == 2, option
+        assert "dosewise: could not write" in err, option
