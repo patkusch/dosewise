@@ -25,3 +25,9 @@ def test_a_table_with_no_columns_before_is_scored(tmp_path, capsys):
     code, out, err = run(tmp_path, capsys, {"assets": [table("a", {"x": "int"})], "edges": []}, {"a": {}})
     assert code == 0, err
     assert "column_added" in out or "column added" in out
+
+def test_usage_that_is_not_a_number_is_refused(tmp_path, capsys):
+    cat = {"assets": [table("a", {"x": "int"}, usage={"queries_30d": "lots"})], "edges": []}
+    code, _, err = run(tmp_path, capsys, cat, {"a": {"x": "int"}})
+    assert code == 2
+    assert "a: queries_30d must be a number" in err

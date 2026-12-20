@@ -163,6 +163,8 @@ def check_catalog(catalog):
         if not isinstance(a.get("schema"), dict):
             raise ValueError(f"{a['id']}: schema must be a map of column name to type")
         q = a.get("usage", {}).get("queries_30d")
+        if q is not None and (isinstance(q, bool) or not isinstance(q, (int, float))):
+            raise ValueError(f"{a['id']}: queries_30d must be a number, not {q!r}")
         if q is not None and q < 0:
             raise ValueError(f"{a['id']}: queries_30d cannot be negative")
 
