@@ -62,6 +62,8 @@ def diff_schemas(baseline: dict, assets: dict, safe=()):
     """Real changes only: what is different from the saved baseline."""
     out = []
     for aid, old in baseline.items():
+        if not isinstance(old, dict):
+            raise ValueError(f"the baseline for {aid} must be a map of column name to type")
         if aid not in assets:
             out.append((aid, "table_removed", sorted(old), len(old)))
     for aid, asset in assets.items():
