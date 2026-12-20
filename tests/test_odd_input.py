@@ -71,3 +71,9 @@ def test_a_since_file_that_is_not_an_earlier_result_is_refused(tmp_path, capsys)
     code, _, err = run(tmp_path, capsys, *SIMPLE, "--since", str(tmp_path / "old.json"))
     assert code == 2
     assert "is not an earlier --json result" in err
+
+def test_a_min_risk_that_is_not_a_real_number_is_refused(tmp_path, capsys):
+    for value in ("nan", "inf"):
+        code, _, err = run(tmp_path, capsys, *SIMPLE, "--min-risk", value)
+        assert code == 2, value
+        assert "--min-risk must be an ordinary number" in err

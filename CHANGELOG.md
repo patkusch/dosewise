@@ -1,6 +1,7 @@
 # Changes
 
 ## Unreleased
+- `--min-risk nan` hid every finding, so the report looked as if nothing had changed.
 - A `--since` file that was valid JSON but not an earlier `--json` result ended in a Python error.
 - A catalog file holding a list, or without an `assets` list, ended in a Python error.
 - `--json`, `--html`, `--csv` or `--write-baseline` into a folder that does not exist ended in a Python error.
